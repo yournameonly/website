@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Impressum – Atelier Oskar</title>
+<meta name="claude:search" content="Impressum der Website eines Berliner Ateliers für Acrylbilder und Schilder, mit gelb markierten Platzhaltern für Name, Anschrift und E-Mail.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="top solid">
+  <a class="brand" href="index.html" data-brand>Atelier Oskar</a>
+  <nav aria-label="Hauptmenü"><a href="index.html#sammlung">Sammlung</a><a href="index.html#anfrage">Anfrage</a></nav>
+</header>
+<main class="page">
+  <h1>Impressum</h1>
+  <p class="hint-box">Entwurf: Gelb markierte Stellen werden ersetzt, bevor die Seite online geht.</p>
+
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <p>
+    <mark class="todo">Vor- und Nachname</mark><br>
+    <span data-brand>Atelier Oskar</span><br>
+    <mark class="todo">Straße und Hausnummer (Postflex-Adresse)</mark><br>
+    <mark class="todo">PLZ</mark> Berlin
+  </p>
+
+  <h2>Kontakt</h2>
+  <p>E-Mail: <mark class="todo" id="i-mail">E-Mail-Adresse</mark></p>
+
+  <h2>Umsatzsteuer</h2>
+  <p><mark class="todo">Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung). Nur stehen lassen, wenn das zutrifft.</mark></p>
+
+  <h2>Verbraucherstreitbeilegung</h2>
+  <p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+</main>
+<footer class="foot">
+  <span><span data-brand>Atelier Oskar</span>, Berlin</span>
+  <a href="impressum.html">Impressum</a>
+  <a href="datenschutz.html">Datenschutz</a>
+</footer>
+<script type="module">
+import { SITE } from './assets/js/config.js';
+document.querySelectorAll('[data-brand]').forEach(e => { e.textContent = SITE.brand; });
+document.title = document.title.replace('Atelier Oskar', SITE.brand);
+if (SITE.email) { const m = document.getElementById('i-mail'); m.className = ''; m.textContent = SITE.email; }
+</script>
+</body>
+</html>

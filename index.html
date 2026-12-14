@@ -1,2 +1,104 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>your.number.only</title><style>html,body{margin:0;height:100%;background:#fff}</style></head><body></body></html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Atelier Oskar – Acrylbilder und Schilder aus Berlin</title>
+<meta name="claude:search" content="Website einer Berliner Malerin oder eines Malers im Stil eines Museums: Acrylbilder und handgemalte Schilder hängen als Galerie an einer hellen Wand. Ein Klick öffnet das Werk in einem dunklen Kabinett als drehbares 3D-Objekt mit Lichtspiel auf der Farbstruktur. Ohne Preise und Warenkorb, mit Anfrage, Impressum und Datenschutz.">
+<meta name="description" content="Acrylbilder und Schilder, von Hand gemalt in Berlin.">
+<link rel="preload" href="assets/fonts/BodoniModa-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#start" data-brand>Atelier Oskar</a>
+  <nav aria-label="Hauptmenü">
+    <a href="#sammlung">Sammlung</a>
+    <a href="#auftrag">Schilder</a>
+    <a href="#anfrage">Anfrage</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="start">
+    <div class="spot" aria-hidden="true"></div>
+    <button class="hang hero-art" type="button" data-id="ultramarin" aria-label="Ultramarin über Ocker ansehen">
+      <img alt="" width="500" height="700">
+    </button>
+    <div class="hero-text">
+      <h1 data-brand>Atelier Oskar</h1>
+      <p>Acrylbilder und Schilder, von Hand gemalt in Berlin.</p>
+      <a class="cta" href="#sammlung">Zur Sammlung</a>
+    </div>
+    <div class="floor" aria-hidden="true"></div>
+  </section>
+
+  <section class="saal" id="sammlung" aria-labelledby="sammlung-h">
+    <div class="saal-head">
+      <h2 id="sammlung-h">Sammlung</h2>
+      <p>Klick auf ein Bild, um es von nahem anzusehen und zu drehen. Das Licht folgt deiner Bewegung, so siehst du die Farbschichten.</p>
+      <div class="filter" role="group" aria-label="Werke filtern">
+        <button type="button" data-f="alle" aria-pressed="true">Alle</button>
+        <button type="button" data-f="leinwand" aria-pressed="false">Leinwände</button>
+        <button type="button" data-f="schild" aria-pressed="false">Schilder</button>
+      </div>
+      <p class="note">Alle Bilder hier sind Platzhalter, bis die Fotos der echten Werke fertig sind.</p>
+    </div>
+    <div class="wall" id="wall"></div>
+  </section>
+
+  <section class="auftrag" id="auftrag" aria-labelledby="auftrag-h">
+    <div class="auftrag-in">
+      <h2 id="auftrag-h">Schilder für Cafés, Bars und Läden</h2>
+      <p class="lead">Ich male Schilder, Tafeln und Schriftzüge von Hand, passend zu deinem Laden in Berlin. Jedes Stück entsteht einmal, mit echter Farbe statt Folie.</p>
+      <ol class="steps">
+        <li><strong>Du schreibst mir</strong> was du brauchst und wo es hängen soll.</li>
+        <li><strong>Ich komme vorbei</strong> schaue mir den Ort an und zeige dir eine Skizze.</li>
+        <li><strong>Ich male</strong> im Atelier, mit Acryl auf Holz oder Leinwand.</li>
+        <li><strong>Ich bringe es dir</strong> und wir hängen es zusammen auf.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="anfrage" id="anfrage" aria-labelledby="anfrage-h">
+    <h2 id="anfrage-h">Anfrage</h2>
+    <p>Ein Bild gefällt dir oder du brauchst ein Schild? Schreib mir, ich antworte persönlich. Preise nenne ich dir auf Anfrage.</p>
+    <dl class="contact">
+      <div><dt>E-Mail</dt><dd id="c-mail">Adresse folgt</dd></div>
+      <div><dt>Instagram</dt><dd id="c-insta">Profil folgt</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="foot">
+  <span><span data-brand>Atelier Oskar</span>, Berlin</span>
+  <a href="impressum.html">Impressum</a>
+  <a href="datenschutz.html">Datenschutz</a>
+</footer>
+
+<dialog id="viewer" aria-labelledby="v-title">
+  <canvas id="stage" tabindex="-1" aria-label="Drehbare Ansicht des Werks"></canvas>
+  <img id="poster" alt="">
+  <div class="v-info">
+    <h2 id="v-title"></h2>
+    <p id="v-meta"></p>
+    <p class="v-tag">Platzhalter. Foto des echten Werks folgt.</p>
+    <div class="v-actions">
+      <button type="button" id="v-rake" aria-pressed="false">Streiflicht</button>
+      <a id="v-ask" href="#anfrage">Nach diesem Bild fragen</a>
+    </div>
+  </div>
+  <p class="v-hint" id="v-hint">Ziehen, um das Bild zu drehen</p>
+  <button type="button" class="v-close" id="v-close" aria-label="Schließen">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5"/></svg>
+  </button>
+  <div class="v-nav">
+    <button type="button" id="v-prev" aria-label="Vorheriges Werk"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <button type="button" id="v-next" aria-label="Nächstes Werk"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  </div>
+</dialog>
+
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

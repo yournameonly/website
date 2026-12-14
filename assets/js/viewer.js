@@ -22,10 +22,10 @@ export function createViewer(cv) {
   const wall = new T.Mesh(new T.PlaneGeometry(20, 20), new T.MeshStandardMaterial({ color: '#2a2d31', roughness: 1 }));
   wall.position.z = -0.12; wall.receiveShadow = true; scene.add(wall);
 
-  const hemi = new T.HemisphereLight('#d9dce2', '#141414', 0.8);
+  const hemi = new T.HemisphereLight('#e6e8ec', '#3a3a3a', 1.3);
   scene.add(hemi);
-  const key = new T.SpotLight('#fff3e2', 14, 0, 0.6, 0.9, 2);
-  key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0005; key.shadow.radius = 6; key.shadow.intensity = 0.65;
+  const key = new T.SpotLight('#fff3e2', 3, 0, 0.9, 1, 0);
+  key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0005; key.shadow.radius = 6; key.shadow.intensity = 0.4;
   scene.add(key, key.target);
   const rake = new T.DirectionalLight('#ffe9cf', 0);
   scene.add(rake, rake.target);
@@ -88,12 +88,12 @@ export function createViewer(cv) {
     const s = work ? Math.max(work.w, work.h) / 100 : 0.7;
     if (raking) {
       const t = still.matches ? 0.7 : Math.sin(performance.now() / 1800);
-      rake.intensity = 6; key.intensity = 0; hemi.intensity = 0.25;
+      rake.intensity = 5; key.intensity = 0.6; hemi.intensity = 0.7;
       rake.position.set(t * 3, 0.3, 0.45); rake.target.position.set(0, pivot.position.y, 0);
     } else {
-      rake.intensity = 0; key.intensity = 14; hemi.intensity = 0.8;
+      rake.intensity = 0; key.intensity = 3; hemi.intensity = 1.3;
     }
-    key.position.set(lx * s * 2.2, pivot.position.y + ly * s * 2 + 0.25, 1.5);
+    key.position.set(lx * s * 1.2, pivot.position.y + ly * s * 1.1 + 0.3, 2.4);
     key.target.position.set(0, pivot.position.y, 0);
   }
 

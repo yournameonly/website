@@ -56,12 +56,6 @@ import { paint, fromPhoto, stageFit } from './paint.js';
     }
   });
 
-  // Filter
-  document.querySelectorAll('.filter button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.filter button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    const f = b.dataset.f;
-    document.querySelectorAll('.work').forEach(el => el.classList.toggle('off', f !== 'alle' && el.dataset.kind !== f));
-  }));
 
   // Kabinett
   const dlg = $('#viewer'), poster = $('#poster'), stage = $('#stage'), hint = $('#v-hint');

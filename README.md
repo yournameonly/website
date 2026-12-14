@@ -1,6 +1,6 @@
 # Website
 
-Galerie-Website (Museum-Look) für handgemalte Acrylbilder und Schilder, gehostet mit GitHub Pages unter your-number-only.de.
+Galerie-Website (Museum-Look) für handgemalte Acrylbilder auf Leinwand, gehostet mit GitHub Pages unter your-number-only.de.
 
 - Markenname, E-Mail, Instagram: `assets/js/config.js`
 - Werke (Titel, Maße, Fotos): `assets/js/works.js`, Fotos in `bilder/`
